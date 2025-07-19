@@ -2,6 +2,7 @@ import { IUserRepository } from "../../../core/application/abstraction/IReposito
 import { UserUpdateRequest } from "../../../core/application/RrModels/User/Request/UserUpdateRequest.js";
 import { UserBasicResponse } from "../../../core/application/RrModels/User/Response/UserBasicResponse.js";
 import { UserResponse } from "../../../core/application/RrModels/User/Response/UserResponse.js";
+import { UserWithPassResponse } from "../../../core/application/RrModels/User/Response/UserWithPassResponse.js";
 import { User } from "../../../core/domain/entities/User.js";
 import { UserModel } from "../schemas/UserSchema.js";
 
@@ -23,14 +24,14 @@ export class UserRepository implements IUserRepository{
         return user;          
     }
 
-    async getUserByEmail(email:string): Promise<UserBasicResponse | null >{
+    async getUserByEmail(email:string): Promise<UserWithPassResponse | null >{
         const userRes  = await UserModel.findOne({email});
        
         if(userRes){
-            const user = new UserBasicResponse();
+            const user = new UserWithPassResponse();
             user.id = userRes.id;
             user.email = userRes.email;
-            user.name = userRes.name;
+            user.password = userRes.password;
 
             return user;
         }

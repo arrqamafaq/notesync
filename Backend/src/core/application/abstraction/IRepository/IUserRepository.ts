@@ -2,6 +2,7 @@ import { User } from "../../../domain/entities/User.js";
 import { UserUpdateRequest } from "../../RrModels/User/Request/UserUpdateRequest.js";
 import { UserBasicResponse } from "../../RrModels/User/Response/UserBasicResponse.js";
 import { UserResponse } from "../../RrModels/User/Response/UserResponse.js";
+import { UserWithPassResponse } from "../../RrModels/User/Response/UserWithPassResponse.js";
 
 
 export interface IUserRepository{
@@ -10,7 +11,7 @@ export interface IUserRepository{
 
     getUserById(id:string):Promise<UserResponse>
 
-    getUserByEmail(email:string): Promise<UserBasicResponse | null >
+    getUserByEmail(email:string): Promise<UserWithPassResponse | null >
 
     getAllUsers():Promise<UserBasicResponse[]>
 
