@@ -39,8 +39,10 @@ export class AuthenticationService implements IAuthenticationService{
 
         const response = new AuthResponse();
         response.token=token;
-        response.user.id=user.id;
-        response.user.email = user.email;
+        response.user={
+            id:user.id,
+            email:user.email,
+        }
         
         return response;
         

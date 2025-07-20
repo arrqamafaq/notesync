@@ -1,3 +1,4 @@
+import { error } from "console";
 import { IUserService } from "../../core/application/abstraction/IServices/IUserService.js";
 import { UserRegisterRequest } from "../../core/application/RrModels/User/Request/UserRegisterRequest.js";
 import { Request, Response } from 'express';
@@ -46,8 +47,14 @@ export class UserController{
     getUserById = async(req:Request,res:Response):Promise<void> =>{
         try{
             console.log('Request body:', req.body); // Debug log
-            const userId:string = req.params.id;
-            const user = await this.userService.getUserById(userId);
+
+            //extract
+            const userId = req.user?.userId;
+            if(!userId || !Types.ObjectId.isValid(userId)){
+                res.status(500).json({message:"Invalid Id or Access denied "});
+                return;
+            }
+            const user = await this.userService.getUserById(new Types.ObjectId(userId));
             res.status(200).json(user);  
         }
         catch(error:any){

@@ -1,5 +1,7 @@
+import { Types } from "mongoose";
+
 export class UserResponse{
-    public id!: string;
+    public id!: Types.ObjectId;
     public name!: string;
     public email!: string;
     public createdAt!: Date;

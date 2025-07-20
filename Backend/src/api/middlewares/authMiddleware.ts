@@ -25,7 +25,7 @@ export const authMiddleware = (req:Request,res:Response,next:NextFunction):void 
         }
 
         const token = authHeader.substring(7);
-        const jwtSecret = "Hello";
+        const jwtSecret = "secret";
 
         const decoded = jwt.verify(token,jwtSecret) as JwtPayload;
 

@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 import { User } from "../../domain/entities/User.js";
 import { IUserRepository } from "../abstraction/IRepository/IUserRepository.js";
 import { IUserService } from "../abstraction/IServices/IUserService.js";
@@ -33,7 +34,7 @@ export class UserService implements IUserService{
         return await this.userRepository.createUser(user);
     }
     
-    async getUserById(id: string): Promise<UserResponse> {
+    async getUserById(id: Types.ObjectId): Promise<UserResponse> {
         return await this.userRepository.getUserById(id);
     }
 

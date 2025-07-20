@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 import { User } from "../../../domain/entities/User.js";
 import { UserUpdateRequest } from "../../RrModels/User/Request/UserUpdateRequest.js";
 import { UserBasicResponse } from "../../RrModels/User/Response/UserBasicResponse.js";
@@ -9,7 +10,7 @@ export interface IUserRepository{
 
     createUser(model:User):Promise<User> 
 
-    getUserById(id:string):Promise<UserResponse>
+    getUserById(id:Types.ObjectId):Promise<UserResponse>
 
     getUserByEmail(email:string): Promise<UserWithPassResponse | null >
 

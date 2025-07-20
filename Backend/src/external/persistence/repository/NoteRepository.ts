@@ -67,7 +67,7 @@ export class NoteRepository implements INoteRepository{
 
     async getUserNotes(userId: Types.ObjectId): Promise<NoteBasicResponse[]> {
 
-        const notesRes = await NoteModel.find(userId);
+        const notesRes = await NoteModel.find({userId:userId});
 
         let notes:NoteBasicResponse[]=[];
         notesRes.forEach(item =>{
