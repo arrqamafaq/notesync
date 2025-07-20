@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 import { IUserRepository } from "../../../core/application/abstraction/IRepository/IUserRepository.js";
 import { UserUpdateRequest } from "../../../core/application/RrModels/User/Request/UserUpdateRequest.js";
 import { UserBasicResponse } from "../../../core/application/RrModels/User/Response/UserBasicResponse.js";
@@ -38,7 +39,7 @@ export class UserRepository implements IUserRepository{
         return null;
     }
     
-    async getUserById(id: string): Promise<UserResponse> {
+    async getUserById(id: Types.ObjectId): Promise<UserResponse> {
         const userRes = await UserModel.findById(id);
         
         const user = new UserResponse();

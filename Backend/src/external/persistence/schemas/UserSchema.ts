@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
+import { User } from "../../../core/domain/entities/User.js";
 
-const UserSchema = new mongoose.Schema(
+const UserSchema = new mongoose.Schema<User>(
     {
     name:{
         type:String,
@@ -19,7 +20,7 @@ const UserSchema = new mongoose.Schema(
         type:Boolean,
         default:true,
     }
-},
-    {timestamps:true});
+},{ timestamps:true }
+);
 
-export const UserModel = mongoose.model("User",UserSchema);
+export const UserModel = mongoose.model<User>("User",UserSchema);

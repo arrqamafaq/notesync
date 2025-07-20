@@ -13,13 +13,16 @@ export class UserController{
     createUser = async(req:Request,res:Response):Promise<void> =>{
         try{
             console.log('Request body:', req.body); // Debug log
-            const userRequest:UserRegisterRequest = req.body;  
-            const user  = await this.userService.createUser(userRequest);
-             // Validate request
+            const userRequest:UserRegisterRequest = req.body;
+            
+            // Validate request
             if (!userRequest.email || !userRequest.password) {
                 res.status(400).json({ message: 'Email and password are required' });
                 return;
             }
+
+            const user  = await this.userService.createUser(userRequest);
+           
             res.status(201).json(user);
         }
         catch(error:any){

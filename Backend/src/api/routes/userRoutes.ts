@@ -20,8 +20,8 @@ userRouter.post("/register",userController.createUser);
 userRouter.post("/login",authController.loginUser);
 
 //procted routes
-userRouter.get("/users",authMiddleware,userController.getAllUsers);
-userRouter.get("/:id",authMiddleware,userController.getUserById);
+// userRouter.get("/users",authMiddleware,userController.getAllUsers);
+userRouter.get("/me",authMiddleware,userController.getUserById);
 
 
 

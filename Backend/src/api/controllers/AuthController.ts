@@ -1,7 +1,7 @@
 import { IAuthenticationService } from "../../core/application/abstraction/IServices/IAuthenticationService.js";
 import { Request,Response } from "express";
 import { UserLoginRequest } from "../../core/application/RrModels/User/Request/UserLoginRequest.js";
-import { error } from "console";
+
 
 export class AuthController{
 
@@ -15,14 +15,14 @@ export class AuthController{
 
         const loginRequest:UserLoginRequest = req.body;
         
-        if(!loginRequest.email.trim() || !loginRequest.password.trim){
-            res.status(400).json("Email or password are required");
+        if(!loginRequest.email.trim() || !loginRequest.password.trim()){
+            res.status(400).json({message:"Email and password are required"});
             return;
         }
 
         const authResponse = await this.authService.loginUser(loginRequest);
 
-        res.status(200).json(authResponse);
+        res.status(200).json({message:"Login successful",data:authResponse});
         }
         catch(error:any){
             console.error('Error in loginUser:', error);

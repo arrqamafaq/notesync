@@ -1,3 +1,4 @@
+import { Types } from "mongoose"
 import { User } from "../../../domain/entities/User.js"
 import { UserRegisterRequest } from "../../RrModels/User/Request/UserRegisterRequest.js"
 import { UserUpdateRequest } from "../../RrModels/User/Request/UserUpdateRequest.js"
@@ -8,7 +9,7 @@ export interface IUserService{
 
     createUser(user:UserRegisterRequest):Promise<User> 
     
-    getUserById(id:string):Promise<UserResponse>
+    getUserById(id:Types.ObjectId):Promise<UserResponse>
 
     getAllUSers():Promise<UserBasicResponse[]>
 

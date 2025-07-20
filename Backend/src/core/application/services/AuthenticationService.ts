@@ -51,8 +51,7 @@ export class AuthenticationService implements IAuthenticationService{
             return jwt.verify(token,this.jwtSecret);
         }
         catch(error){
-        throw new Error("Invalid or expired token");
-
+            throw new Error("Invalid or expired token");
         }
     }
 
