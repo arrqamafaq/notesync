@@ -41,8 +41,7 @@ const Login = () => {
         throw new Error(data.message || "Login failed. Please check your credentials.");
       }
 
-      authContext.login(data);
-      console.log(data);
+      authContext.login(data.data);
       navigate("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "An unexpected error occurred.");

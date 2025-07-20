@@ -1,16 +1,19 @@
 import { createContext } from "react";
 
-export interface User {
-  _id: string;
-  email: string;
+export interface Auth {
   token: string;
+  user: {
+    id: string;
+    email: string;
+  };
 }
 
 export interface AuthContextType {
-  auth: User | null;
-  login: (user: User) => void;
+  auth: Auth | null;
+  login: (user: Auth) => void;
   logout: () => void;
-  getCurrentUser: () => User | null;
+  getCurrentUser: () => Auth["user"] | null;
+  getToken: () => string | null;
 }
 
 // Create the context

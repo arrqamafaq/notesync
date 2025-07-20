@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AuthContext, type User } from "./auth-context";
+import { AuthContext, type Auth } from "./auth-context";
 
 interface AuthProviderProps {
   children: React.ReactNode;
@@ -7,7 +7,7 @@ interface AuthProviderProps {
 
 // Create the provider component
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [auth, setAuth] = useState<User | null>(() => {
+  const [auth, setAuth] = useState<Auth | null>(() => {
     const authData = localStorage.getItem("auth");
     return authData ? JSON.parse(authData) : null;
   });
@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     }
   }, [auth]);
 
-  const login = (data: User) => {
+  const login = (data: Auth) => {
     setAuth(data);
   };
 
@@ -28,9 +28,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setAuth(null);
   };
 
-  const getCurrentUser = () => {
-    return auth;
+  const getToken = () => {
+    return auth?.token || null;
   };
 
-  return <AuthContext.Provider value={{ auth, login, logout, getCurrentUser }}>{children}</AuthContext.Provider>;
+  const getCurrentUser = () => {
+    return auth?.user || null;
+  };
+
+  return <AuthContext.Provider value={{ auth, login, logout, getCurrentUser, getToken }}>{children}</AuthContext.Provider>;
 };
