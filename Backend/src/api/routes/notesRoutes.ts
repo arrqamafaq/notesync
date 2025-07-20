@@ -1,8 +1,8 @@
 import express from "express";
-import { NotesController } from "../controllers/notesController.js";
 import { NoteService } from "../../core/application/services/NoteService.js";
 import { NoteRepository } from "../../external/persistence/repository/NoteRepository.js";
 import { authMiddleware } from "../middlewares/authMiddleware.js";
+import { NotesController } from "../controllers/NotesController.js";
 
 const notesRouter = express.Router();
 
