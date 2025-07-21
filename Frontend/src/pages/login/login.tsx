@@ -4,7 +4,7 @@ import Button from "../../components/ui/Button";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/auth/auth-context";
 
-const BASE_URL = "http://localhost:5001/api";
+export const BASE_URL = "http://localhost:5001/api";
 
 const Login = () => {
   const [searchParams] = useSearchParams();
