@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { cn } from "../../../lib/utils";
+import { useMemo } from "react";
 
 interface NoteProps {
   note: {
@@ -11,8 +12,14 @@ interface NoteProps {
 
 const bgColors = [
   "bg-blue-100",
+  "bg-blue-50",
   "bg-green-100",
+  "bg-lime-100",
   "bg-yellow-100",
+  "bg-amber-100",
+  "bg-cyan-100",
+  "bg-sky-100",
+  "bg-rose-100",
   "bg-red-100",
   "bg-purple-100",
   "bg-pink-100",
@@ -22,8 +29,21 @@ const bgColors = [
   "bg-indigo-100",
 ];
 
+const shuffleArray = (array: string[]) => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
 const Note = ({ note }: NoteProps) => {
-  const randomColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+  const randomColor = useMemo(() => {
+    const shuffledColors = shuffleArray(bgColors);
+    return shuffledColors[0];
+  }, []);
+
   return (
     <button
       className={cn(

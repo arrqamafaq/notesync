@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import AddNoteModal from "./add-note-modal";
 import { BASE_URL } from "../../login/login";
 import Note from "./note";
@@ -19,44 +19,44 @@ const NotesList = () => {
 
   const [notes, setNotes] = useState<Notes[]>([]);
 
-  useEffect(() => {
-    const fetchNotes = async () => {
-      if (!token) {
-        console.log("No token available");
-        return;
+  const fetchNotes = useCallback(async () => {
+    if (!token) {
+      console.log("No token available");
+      return;
+    }
+
+    try {
+      console.log("Fetching notes with token:", token);
+      const response = await fetch(`${BASE_URL}/notes`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch notes: ${response.status}`);
       }
 
-      try {
-        console.log("Fetching notes with token:", token);
-        const response = await fetch(`${BASE_URL}/notes`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        });
+      const result = await response.json();
+      console.log("Fetch response:", result);
 
-        if (!response.ok) {
-          throw new Error(`Failed to fetch notes: ${response.status}`);
-        }
-
-        const result = await response.json();
-        console.log("Fetch response:", result);
-
-        // Backend returns data in { data: notes } format
-        const notesData = result.data || result;
-        setNotes(Array.isArray(notesData) ? notesData : []);
-      } catch (error) {
-        console.error("Error fetching notes:", error);
-        setNotes([]);
-      }
-    };
-
-    fetchNotes();
+      const notesData = result.data || result;
+      setNotes(Array.isArray(notesData) ? notesData : []);
+    } catch (error) {
+      console.error("Error fetching notes:", error);
+      setNotes([]);
+    }
   }, [token]);
+
+  useEffect(() => {
+    fetchNotes();
+  }, [fetchNotes]);
 
   const handleModalClose = () => {
     setAddNoteModalOpen(false);
+    fetchNotes();
   };
 
   return (
@@ -79,7 +79,10 @@ const NotesList = () => {
               No notes available. Click "Add a new note" to create one.
             </div>
           ) : (
-            notes.map((note) => <Note note={note} key={note.id} />)
+            notes
+              .slice()
+              .reverse()
+              .map((note) => <Note note={note} key={note.id} />)
           )}
         </div>
       </div>
