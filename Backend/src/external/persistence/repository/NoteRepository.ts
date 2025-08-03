@@ -51,7 +51,7 @@ export class NoteRepository implements INoteRepository{
     }
 
     async getNoteById(noteId:Types.ObjectId,userId:Types.ObjectId):Promise<NoteResponse | null >{
-        const noteRes = await NoteModel.findOne({id:noteId,userId:userId});
+        const noteRes = await NoteModel.findOne({_id:noteId,userId:userId});
 
         if(noteRes){
             const note = new NoteResponse();

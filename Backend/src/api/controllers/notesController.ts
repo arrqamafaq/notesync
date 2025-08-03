@@ -82,6 +82,7 @@ export class NotesController{
 
             const noteUpdateRequest:NoteUpdateRequest={
                 ...req.body,
+                id:noteId,
                 userId:userId
             };
 

@@ -1,13 +1,18 @@
 import { Trash2 } from "lucide-react";
 import { cn } from "../../../lib/utils";
-import { useMemo } from "react";
+import { useContext, useMemo, useState } from "react";
+import EditModal from "./edit-modal";
+import { BASE_URL } from "../../login/login";
+import { AuthContext } from "../../../context/auth/auth-context";
+
+export interface Note {
+  id: string;
+  title: string;
+  content: string;
+}
 
 interface NoteProps {
-  note: {
-    id: string;
-    title: string;
-    content: string;
-  };
+  note: Note;
 }
 
 const bgColors = [
@@ -38,30 +43,68 @@ const shuffleArray = (array: string[]) => {
   return shuffled;
 };
 
+
+
 const Note = ({ note }: NoteProps) => {
+  const [activeNote, setActiveNote] = useState<Note | null>(null);
+
   const randomColor = useMemo(() => {
     const shuffledColors = shuffleArray(bgColors);
     return shuffledColors[0];
   }, []);
+const authContext = useContext(AuthContext);
+
+const deleteNote = async (e:React.MouseEvent<HTMLButtonElement>,note:Note)=>{
+
+  e.stopPropagation();
+  console.log("delete button clicked"+ note.id);
+
+  const token = authContext?.getToken();
+  if (!token) {
+      console.log("No token available");
+      return;
+    }
+
+  try {
+       const response = await fetch(`${BASE_URL}/notes/${note.id}`, {
+         method: "DELETE",
+         headers: {
+           "Content-Type": "application/json",
+           Authorization: `Bearer ${token}`,
+         },
+       });
+
+      if (!response.ok) {
+        throw new Error(`Failed to delete note: ${response.status}`);
+      }
+      
+    }
+  catch(error){
+    console.error ("error in deleting the note",error);
+  }
+  }
 
   return (
-    <button
-      className={cn(
-        "w-full h-full relative p-4 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow duration-200",
-        randomColor
-      )}
-    >
-      <h3 className="text-base text-left font-medium mt-6">{note.title}</h3>
+    <>
+      {activeNote && <EditModal existingNote={note} isOpen={activeNote !== null} onClose={() => setActiveNote(null)} />}
       <button
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
-        className="w-[32px] text-white min-w-[32px] cursor-pointer aspect-square rounded-full flex justify-center items-center bg-black/45 mix-blend-multiply absolute top-4 right-4"
+        onClick={() => setActiveNote(note)}
+        className={cn(
+          "w-full h-full relative p-4 rounded-lg shadow-sm cursor-pointer hover:shadow-md transition-shadow duration-200",
+          randomColor
+        )}
       >
-        <Trash2 size={16} />
+        <h3 className="text-base text-left font-medium mt-12 md:mt-8">{note.title}</h3>
+        <button
+          onClick={(e) => deleteNote(e,note)} 
+          className="w-[32px] hover:text-red-400 text-white min-w-[32px] cursor-pointer aspect-square rounded-full flex justify-center items-center bg-black/45 mix-blend-multiply absolute top-4 right-4"
+        >
+          <Trash2 size={16} />
+        </button>
+        <p className="w-full mt-4 text-sm text-left leading-normal text-zinc-700 line-clamp-3">{note.content}</p>
+        <span className="text-xs text-left block w-full mt-8 font-normal">Color {randomColor.replace("bg-", "")}</span>
       </button>
-      <p className="w-full mt-4 text-sm text-left leading-normal text-zinc-700 line-clamp-3">{note.content}</p>
-    </button>
+    </>
   );
 };
 
