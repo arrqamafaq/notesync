@@ -15,6 +15,8 @@ export class NoteService implements INoteService{
     }
 
     async createNote(model: NoteRequest): Promise<Note> {
+
+        //buisness -model
         return await this.noteRepository.createNote(model);
     }
 

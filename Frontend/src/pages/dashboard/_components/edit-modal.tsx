@@ -37,6 +37,8 @@ const EditModal = ({ onClose, isOpen, existingNote }: AddNoteModalProps) => {
             },
             body: JSON.stringify({ title, content }),
           });
+
+          window.location.reload();
     
           if (!response.ok) {
             throw new Error("Failed to add note");

@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { cn } from "../../../lib/utils";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import EditModal from "./edit-modal";
 import { BASE_URL } from "../../login/login";
 import { AuthContext } from "../../../context/auth/auth-context";
@@ -74,6 +74,8 @@ const deleteNote = async (e:React.MouseEvent<HTMLButtonElement>,note:Note)=>{
          },
        });
 
+       window.location.reload();
+
       if (!response.ok) {
         throw new Error(`Failed to delete note: ${response.status}`);
       }
@@ -83,6 +85,9 @@ const deleteNote = async (e:React.MouseEvent<HTMLButtonElement>,note:Note)=>{
     console.error ("error in deleting the note",error);
   }
   }
+
+
+
 
   return (
     <>
